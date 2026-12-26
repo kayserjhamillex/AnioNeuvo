@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Base Reset, Atmospheric Grain, Reveal Animations & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-obsidian);
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 72% 16%, hsla(13, 68%, 24%, 0.19) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 40% at 15% 42%, hsla(357, 65%, 20%, 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 48% at 80% 78%, hsla(39, 55%, 22%, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, var(--bg-obsidian-deep) 0%, var(--bg-obsidian) 42%, hsl(18, 16%, 4%) 100%);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Tactile washi/rice-paper noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  background-image: var(--grain-texture);
+  background-size: 220px 220px;
+  opacity: 0.036;
+  mix-blend-mode: overlay;
+}
+
+/* Fixed interactive firework & lantern sky canvas */
+#sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background-color: hsla(357, 73%, 42%, 0.55);
+  color: var(--ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.65rem 1.15rem;
+  background: var(--bg-lacquer-elevated);
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  transition: top var(--dur-fast) var(--ease-imperial);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(39, 42%, 44%, 0.38);
+  border: 2px solid var(--bg-obsidian-deep);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(39, 59%, 62%, 0.6);
+}
+
+/* Editorial Typography Defaults */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+}
+
+.hanzi {
+  font-family: var(--font-sc);
+  font-weight: 500;
+}
+
+.calligraphy {
+  font-family: var(--font-calligraphy);
+  font-weight: 400;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scroll Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-imperial),
+    transform var(--dur-slow) var(--ease-imperial);
+  will-change: opacity, transform;
+}
+
+[data-reveal='fade'] {
+  transform: none;
+}
+
+[data-reveal='scale'] {
+  transform: scale(0.96);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animated brushstroke / ink divider */
+.ink-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-hairline-strong) 25%, var(--gold-hairline-strong) 75%, transparent 100%);
+  transform-origin: center;
+  transform: scaleX(0);
+  opacity: 0.4;
+  transition: transform 1s var(--ease-imperial), opacity 1s var(--ease-imperial);
+}
+
+.ink-divider.is-visible {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Desktop-only cursor ember particles */
+.cursor-ember {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-bright) 0%, var(--ember) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: var(--z-ember);
+  transform: translate(-50%, -50%);
+  animation: ember-drift 750ms var(--ease-imperial) forwards;
+}
+
+@keyframes ember-drift {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--ex, 0px)), calc(-50% - 28px)) scale(0.15);
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-ember {
+    display: none;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ink-divider {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .cursor-ember {
+    display: none !important;
+  }
+}

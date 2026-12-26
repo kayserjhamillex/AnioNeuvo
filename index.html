@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Año Nuevo 2027 — Año de la Cabra de Fuego (丁未)</title>
+  <meta name="description" content="Celebra el Año Nuevo 2027 y el Año Nuevo Chino de la Cabra de Fuego (丁未, Dīng Wèi): fuegos artificiales interactivos, cuenta regresiva dual, rueda zodiacal con calculadora lunar exacta, sobres rojos 3D y faroles de los deseos." />
+  <meta name="theme-color" content="#0f0c0b" />
+
+  <!-- Inline SVG Favicon: Gold Seal 羊 on Obsidian -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230f0c0b'/%3E%3Crect x='5' y='5' width='54' height='54' rx='5' fill='%23b81d24' stroke='%23d8b064' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f5ead6'%3E%E7%BE%8A%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Noto Serif SC, Ma Shan Zheng, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a href="#hero" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Live Physics Fireworks & Ambient Sky Lanterns Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Lacquer Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" id="brand-home" aria-label="Año Nuevo 2027 — Inicio">
+        <span class="brand-seal" aria-hidden="true">羊</span>
+        <span class="brand-text">
+          <span class="brand-title">2027 · <span class="hanzi">丁未</span></span>
+          <span class="brand-sub">Cabra de Fuego</span>
+        </span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+        <a href="#hero" class="nav-link is-active">Cuenta Regresiva</a>
+        <a href="#cronica" class="nav-link">Cabra de Fuego</a>
+        <a href="#zodiaco" class="nav-link">Zodíaco</a>
+        <a href="#sobres-rojos" class="nav-link">Sobres Rojos</a>
+        <a href="#faroles" class="nav-link">Faroles</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-audio-toggle"
+          class="btn btn--icon"
+          aria-pressed="false"
+          aria-label="Activar sonido ceremonial"
+          title="Sonido ceremonial (silenciado)"
+        >
+          <svg id="icon-audio-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="icon-audio-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-grand-finale" class="btn btn--primary btn--compact">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          <span class="btn-finale-label">Gran Final</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO & DUAL COUNTDOWN -->
+    <section id="hero" class="hero" aria-label="Bienvenida al Año Nuevo 2027">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Edición Conmemorativa · <span class="hanzi">丁未</span> · Ciclo de 60 Años</p>
+          <h1 class="hero-title">
+            Año Nuevo 2027
+            <span class="hero-title-sub">Año de la Cabra de Fuego</span>
+          </h1>
+          <p class="hero-lead">
+            Recibe el 2027 entre laca imperial, seda carmesí y luz de linterna. El sábado <strong>6 de febrero de 2027</strong>
+            comienza el ciclo lunar <span class="hanzi">丁未</span> (<em>Dīng Wèi</em>): un año guiado por el Fuego Yin,
+            la creatividad serena y la fortaleza interior que no regresa hasta el 2087.
+          </p>
+
+          <!-- Dual Countdown Module -->
+          <div class="countdown-module" id="countdown-module" aria-live="polite">
+            <div class="countdown-top">
+              <div class="countdown-tabs" role="tablist" aria-label="Seleccionar cuenta regresiva">
+                <button
+                  type="button"
+                  id="mode-gregorian"
+                  class="countdown-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="countdown-display"
+                >
+                  Año Nuevo · 1 Ene
+                </button>
+                <button
+                  type="button"
+                  id="mode-lunar"
+                  class="countdown-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="countdown-display"
+                >
+                  Año Chino · 6 Feb
+                </button>
+              </div>
+              <span id="countdown-tz" class="countdown-tz">Hora local</span>
+            </div>
+
+            <div id="countdown-display" class="countdown-grid" role="tabpanel">
+              <div class="countdown-cell">
+                <span id="cd-days" class="countdown-value">00</span>
+                <span class="countdown-label">Días</span>
+              </div>
+              <div class="countdown-cell">
+                <span id="cd-hours" class="countdown-value">00</span>
+                <span class="countdown-label">Horas</span>
+              </div>
+              <div class="countdown-cell">
+                <span id="cd-minutes" class="countdown-value">00</span>
+                <span class="countdown-label">Minutos</span>
+              </div>
+              <div class="countdown-cell">
+                <span id="cd-seconds" class="countdown-value">00</span>
+                <span class="countdown-label">Segundos</span>
+              </div>
+            </div>
+
+            <p id="countdown-caption" class="countdown-caption">
+              Cuenta regresiva hacia el 1 de enero de 2027 · Medianoche local
+            </p>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" id="btn-simulate-midnight" class="btn btn--primary">
+              Simular Medianoche
+            </button>
+            <button type="button" id="btn-launch-salvo" class="btn btn--secondary">
+              Lanzar Fuegos
+            </button>
+          </div>
+
+          <p class="hero-sky-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+            </svg>
+            <span>Haz clic en el cielo para lanzar fuegos artificiales</span>
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="emblem-frame">
+            <div class="emblem-aura" aria-hidden="true"></div>
+            <img
+              id="fire-goat-artwork"
+              src="assets/fire-goat-emblem.png"
+              alt="Ilustración en laca y pan de oro de la Cabra de Fuego, signo del Año Nuevo Chino 2027"
+              width="1024"
+              height="1024"
+              class="emblem-img"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="emblem-seal-vertical" aria-hidden="true">
+              <span class="emblem-seal-chars">丁未火羊</span>
+              <span class="emblem-seal-stamp">福</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="ink-divider" data-stroke></div></div>
+
+    <!-- SECTION 2: CRÓNICA DE LA CABRA DE FUEGO -->
+    <section id="cronica" class="section" aria-labelledby="cronica-title">
+      <div class="section-watermark" aria-hidden="true">丁未</div>
+      <div class="container">
+        <div class="chronicle-grid">
+          <div data-reveal>
+            <header class="section-header" style="margin-bottom: 1.5rem;">
+              <p class="section-kicker">Crónica Imperial</p>
+              <h2 id="cronica-title" class="section-title">La Cabra de Fuego · <span class="hanzi">丁未</span></h2>
+              <p class="section-subtitle">
+                Una constelación simbólica que une el calor sereno de una linterna con la sensibilidad artística de la Cabra.
+              </p>
+            </header>
+
+            <p style="color: var(--ivory-soft); margin-bottom: 1rem;">
+              La Cabra (<em>yáng</em>, <span class="hanzi">羊</span>) —octavo animal del zodíaco chino— retorna cada 12 años,
+              pero su unión con el <strong>Fuego Yin (<span class="hanzi">丁</span>)</strong> solo acontece una vez cada
+              60 años dentro del ciclo sexagenario (<em>gānzhī</em>).
+            </p>
+            <p style="color: var(--ivory-muted);">
+              A diferencia del fuego impetuoso de un incendio, <strong>Dīng (<span class="hanzi">丁</span>)</strong>
+              evoca la llama constante de una vela o el resplandor de un farol en la noche: ilumina caminos, fortalece
+              los vínculos humanos y transforma la paciencia en obras perdurables.
+            </p>
+
+            <div class="cycle-timeline" aria-label="Ciclo de 60 años de la Cabra de Fuego">
+              <div class="cycle-stop">
+                <span class="cycle-year">1967</span>
+                <span class="cycle-label">Ciclo anterior</span>
+              </div>
+              <div class="cycle-stop cycle-stop--current">
+                <span class="cycle-year">2027</span>
+                <span class="cycle-label">Año actual · <span class="hanzi">丁未</span></span>
+              </div>
+              <div class="cycle-stop">
+                <span class="cycle-year">2087</span>
+                <span class="cycle-label">Próximo retorno</span>
+              </div>
+            </div>
+
+            <div class="chronicle-attributes">
+              <div class="attr-item">
+                <span class="attr-label">Colores Auspiciosos</span>
+                <span class="attr-value">Carmesí, ámbar dorado, verde jade y crema</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label">Números de la Suerte</span>
+                <span class="attr-value">2, 7 y 8 · Armonía y abundancia</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label">Orientación del Año</span>
+                <span class="attr-value">Suroeste · Calma y sabiduría</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label">Vigencia Lunar</span>
+                <span class="attr-value">6 de febrero de 2027 – 25 de enero de 2028</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 5 Elements (Wu Xing) Selector -->
+          <div class="lacquer-panel" data-reveal>
+            <p class="section-kicker" style="margin-bottom: 0.65rem;">Las Cinco Fases · <span class="hanzi">五行</span></p>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.45rem;">Explora los Cinco Elementos</h3>
+            <p style="font-size: var(--text-sm); color: var(--ivory-muted); margin-bottom: 1.25rem;">
+              Selecciona una fase para descubrir cómo dialoga con el Fuego Yin del 2027.
+            </p>
+
+            <div class="elements-nav" role="tablist" aria-label="Cinco elementos chinos">
+              <button type="button" class="element-btn" role="tab" aria-selected="false" data-element="madera" id="el-tab-madera">
+                <span class="element-char">木</span>
+                <span class="element-name">Madera</span>
+              </button>
+              <button type="button" class="element-btn is-active" role="tab" aria-selected="true" data-element="fuego" id="el-tab-fuego">
+                <span class="element-char">火</span>
+                <span class="element-name">Fuego</span>
+              </button>
+              <button type="button" class="element-btn" role="tab" aria-selected="false" data-element="tierra" id="el-tab-tierra">
+                <span class="element-char">土</span>
+                <span class="element-name">Tierra</span>
+              </button>
+              <button type="button" class="element-btn" role="tab" aria-selected="false" data-element="metal" id="el-tab-metal">
+                <span class="element-char">金</span>
+                <span class="element-name">Metal</span>
+              </button>
+              <button type="button" class="element-btn" role="tab" aria-selected="false" data-element="agua" id="el-tab-agua">
+                <span class="element-char">水</span>
+                <span class="element-name">Agua</span>
+              </button>
+            </div>
+
+            <article id="element-detail" aria-live="polite">
+              <span id="el-badge" class="element-detail-badge">Fase Regente de 2027 · 丁</span>
+              <div class="element-detail-head">
+                <h4 id="el-title" class="element-detail-title">Fuego Yin (Huǒ)</h4>
+                <span id="el-hanzi" class="element-detail-hanzi">火</span>
+              </div>
+              <p id="el-copy" class="element-detail-copy">
+                Representa el calor interior, la inspiración estética, la lucidez y el afecto sincero. En 2027 alimenta
+                la energía de la Tierra de la Cabra, creando un puente fértil entre imaginación y proyectos reales.
+              </p>
+              <div class="element-detail-meta">
+                <span>Estación: <strong id="el-season" style="color: var(--ivory);">Verano</strong></span>
+                <span>Relación: <strong id="el-relation" style="color: var(--gold-bright);">Núcleo del año</strong></span>
+                <span>Tono: <strong id="el-color" style="color: var(--ivory);">Cinabrio y oro</strong></span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 15-Day Spring Festival Arc -->
+        <div class="festival-arc" data-reveal>
+          <article class="festival-item">
+            <p class="festival-day">Víspera · 5 de febrero de 2027</p>
+            <h3 class="festival-name">Chúxī (<span class="hanzi">除夕</span>)</h3>
+            <p class="festival-desc">
+              Cena de reunión familiar, encendido de linternas rojas y entrega de sobres <span class="hanzi">红包</span>
+              para despedir el Año del Caballo de Fuego.
+            </p>
+          </article>
+          <article class="festival-item">
+            <p class="festival-day">Día 1 · 6 de febrero de 2027</p>
+            <h3 class="festival-name">Chūnjié (<span class="hanzi">春节</span>)</h3>
+            <p class="festival-desc">
+              Inicio oficial del Año de la Cabra de Fuego (<span class="hanzi">丁未</span>). Danzas del león,
+              buenos augurios y renovación de la fortuna del hogar.
+            </p>
+          </article>
+          <article class="festival-item">
+            <p class="festival-day">Día 15 · 20 de febrero de 2027</p>
+            <h3 class="festival-name">Yuánxiāojié (<span class="hanzi">元宵节</span>)</h3>
+            <p class="festival-desc">
+              Festival de los Faroles bajo la primera luna llena del año lunar: un cielo cubierto de deseos flotantes
+              cierra la quincena festiva.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="ink-divider" data-stroke></div></div>
+
+    <!-- SECTION 3: ZODIAC WHEEL & EXACT LUNAR CALCULATOR -->
+    <section id="zodiaco" class="section" aria-labelledby="zodiaco-title">
+      <div class="section-watermark" aria-hidden="true">生肖</div>
+      <div class="container">
+        <header class="section-header section-header--center" data-reveal>
+          <p class="section-kicker">Rueda de los Doce Animales</p>
+          <h2 id="zodiaco-title" class="section-title">Brújula del Zodíaco Chino 2027</h2>
+          <p class="section-subtitle">
+            Gira la rueda para leer el augurio de cada signo frente a la Cabra de Fuego o calcula el tuyo con las fechas lunares exactas de 1924 a 2030.
+          </p>
+        </header>
+
+        <div class="zodiac-grid">
+          <div class="zodiac-wheel-col" data-reveal="scale">
+            <div class="zodiac-compass" id="zodiac-compass">
+              <div class="zodiac-pointer" aria-hidden="true"></div>
+              <div class="zodiac-ring-static" aria-hidden="true"></div>
+              <div id="zodiac-wheel" class="zodiac-wheel" role="group" aria-label="Selector circular de los 12 animales del zodíaco chino">
+                <!-- Populated by js/zodiac.js -->
+              </div>
+              <div class="zodiac-center" aria-hidden="true">
+                <span id="zodiac-center-char" class="zodiac-center-char">羊</span>
+                <span id="zodiac-center-label" class="zodiac-center-label">Cabra</span>
+              </div>
+            </div>
+            <p class="zodiac-wheel-hint">Pulsa cualquier animal para girar la brújula hacia el norte</p>
+          </div>
+
+          <div class="zodiac-panel-col" data-reveal>
+            <!-- Selected Sign 2027 Forecast -->
+            <article class="lacquer-panel" id="zodiac-detail" aria-live="polite">
+              <div class="zodiac-detail-header">
+                <div>
+                  <h3 id="zd-name" class="zodiac-detail-name">Cabra</h3>
+                  <p id="zd-pinyin" class="zodiac-detail-pinyin">Yáng · Rama terrestre 未 (Wèi)</p>
+                </div>
+                <span id="zd-char" class="zodiac-detail-char">羊</span>
+              </div>
+
+              <div class="zodiac-affinity-row">
+                <span id="zd-affinity-badge" class="affinity-label affinity-label--own">Año Propio · Běnmìngnián</span>
+                <span id="zd-years" style="font-size: var(--text-xs); color: var(--ivory-muted);"></span>
+              </div>
+
+              <p id="zd-forecast" class="zodiac-forecast"></p>
+
+              <div class="zodiac-meta-list">
+                <div>
+                  <span class="zodiac-meta-k">Consejo 2027</span>
+                  <span id="zd-advice" class="zodiac-meta-v"></span>
+                </div>
+                <div>
+                  <span class="zodiac-meta-k">Aliados en 2027</span>
+                  <span id="zd-allies" class="zodiac-meta-v"></span>
+                </div>
+                <div>
+                  <span class="zodiac-meta-k">Elemento de Rama</span>
+                  <span id="zd-element" class="zodiac-meta-v"></span>
+                </div>
+                <div>
+                  <span class="zodiac-meta-k">Color Protector</span>
+                  <span id="zd-color" class="zodiac-meta-v"></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Exact Lunar Birthdate Calculator -->
+            <div class="lacquer-panel">
+              <h3 class="calc-title">Calculadora Lunar Exacta (1924–2030)</h3>
+              <p class="calc-desc">
+                El año chino no cambia el 1 de enero. Si naciste en enero o febrero, verificamos el límite exacto del calendario lunar (Observatorio de Hong Kong).
+              </p>
+              <form id="zodiac-form" class="calc-form-row" novalidate>
+                <label for="zodiac-birthdate" class="sr-only">Fecha de nacimiento</label>
+                <input
+                  type="date"
+                  id="zodiac-birthdate"
+                  class="field-input"
+                  min="1924-02-05"
+                  max="2030-12-31"
+                  required
+                />
+                <button type="submit" id="btn-calc-zodiac" class="btn btn--primary">Calcular</button>
+              </form>
+              <div id="zodiac-calc-result" class="calc-result" aria-live="polite">
+                Ingresa tu fecha de nacimiento para conocer tu animal, elemento celestial y polaridad Yin/Yang.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="ink-divider" data-stroke></div></div>
+
+    <!-- SECTION 4: 3D INTERACTIVE RED ENVELOPES (HÓNGBĀO) -->
+    <section id="sobres-rojos" class="section" aria-labelledby="hongbao-title">
+      <div class="section-watermark" aria-hidden="true">红包</div>
+      <div class="container">
+        <header class="section-header section-header--center" data-reveal>
+          <p class="section-kicker">Tradición de Fortuna · <span class="hanzi">红包</span></p>
+          <h2 id="hongbao-title" class="section-title">Abre un Sobre Rojo Imperial</h2>
+          <p class="section-subtitle">
+            Tres sobres sellados en oro aguardando tu elección. Cada apertura libera un proverbio clásico (<em>chéngyǔ</em>) y un augurio para tu 2027.
+          </p>
+        </header>
+
+        <div class="hongbao-stage" data-reveal>
+          <!-- Envelope 1: 福 Fortuna -->
+          <div class="hongbao-slot">
+            <button type="button" id="hongbao-1" class="hongbao" data-envelope="0" aria-label="Abrir sobre rojo de Fortuna (福)">
+              <span class="hongbao-body" aria-hidden="true">
+                <span class="hongbao-card">
+                  <span class="hongbao-card-idiom"></span>
+                  <span class="hongbao-card-pinyin"></span>
+                  <span class="hongbao-card-meaning"></span>
+                </span>
+                <span class="hongbao-pocket">
+                  <span class="hongbao-label">Fortuna</span>
+                  <span class="hongbao-sub">Toca para abrir</span>
+                </span>
+                <span class="hongbao-flap"></span>
+                <span class="hongbao-seal"><span class="hongbao-seal-char">福</span></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Envelope 2: 禄 Prosperidad -->
+          <div class="hongbao-slot">
+            <button type="button" id="hongbao-2" class="hongbao" data-envelope="1" aria-label="Abrir sobre rojo de Prosperidad (禄)">
+              <span class="hongbao-body" aria-hidden="true">
+                <span class="hongbao-card">
+                  <span class="hongbao-card-idiom"></span>
+                  <span class="hongbao-card-pinyin"></span>
+                  <span class="hongbao-card-meaning"></span>
+                </span>
+                <span class="hongbao-pocket">
+                  <span class="hongbao-label">Prosperidad</span>
+                  <span class="hongbao-sub">Toca para abrir</span>
+                </span>
+                <span class="hongbao-flap"></span>
+                <span class="hongbao-seal"><span class="hongbao-seal-char">禄</span></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Envelope 3: 寿 Longevidad -->
+          <div class="hongbao-slot">
+            <button type="button" id="hongbao-3" class="hongbao" data-envelope="2" aria-label="Abrir sobre rojo de Serenidad y Longevidad (寿)">
+              <span class="hongbao-body" aria-hidden="true">
+                <span class="hongbao-card">
+                  <span class="hongbao-card-idiom"></span>
+                  <span class="hongbao-card-pinyin"></span>
+                  <span class="hongbao-card-meaning"></span>
+                </span>
+                <span class="hongbao-pocket">
+                  <span class="hongbao-label">Longevidad</span>
+                  <span class="hongbao-sub">Toca para abrir</span>
+                </span>
+                <span class="hongbao-flap"></span>
+                <span class="hongbao-seal"><span class="hongbao-seal-char">寿</span></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <article id="fortune-panel" class="lacquer-panel fortune-panel" aria-live="polite" data-reveal>
+          <p id="fortune-idiom" class="fortune-idiom">三阳开泰</p>
+          <p id="fortune-pinyin" class="fortune-pinyin">Sān yáng kāi tài</p>
+          <h3 id="fortune-meaning" class="fortune-meaning">El despertar de la prosperidad</h3>
+          <p id="fortune-blessing" class="fortune-blessing">
+            Elige uno de los tres sobres rojos sellados para revelar tu mensaje personalizado del Año de la Cabra de Fuego.
+          </p>
+          <div class="fortune-actions">
+            <button type="button" id="btn-copy-fortune" class="btn btn--secondary" disabled>Copiar Augurio</button>
+            <button type="button" id="btn-shuffle-hongbao" class="btn btn--ghost">Barajar Sobres</button>
+          </div>
+          <p id="fortune-status" class="fortune-status" role="status"></p>
+        </article>
+      </div>
+    </section>
+
+    <div class="container"><div class="ink-divider" data-stroke></div></div>
+
+    <!-- SECTION 5: WISH LANTERN SKY (KǑNGMÍNG DĒNG) -->
+    <section id="faroles" class="section" aria-labelledby="faroles-title">
+      <div class="section-watermark" aria-hidden="true">祈愿</div>
+      <div class="container">
+        <header class="section-header section-header--center" data-reveal>
+          <p class="section-kicker">Cielo de los Deseos · <span class="hanzi">孔明灯</span></p>
+          <h2 id="faroles-title" class="section-title">Suelta tu Farol de los Deseos</h2>
+          <p class="section-subtitle">
+            Escribe una intención para el 2027, elige el resplandor de su llama y elévala al firmamento. Tus deseos quedan guardados en este navegador.
+          </p>
+        </header>
+
+        <div class="lanterns-grid" data-reveal>
+          <!-- Interactive Night Sky Stage -->
+          <div id="lantern-stage" class="lantern-stage" aria-label="Cielo nocturno con faroles de los deseos flotantes">
+            <span class="lantern-stage-label" id="lantern-count">5 faroles encendidos · Pulsa uno para leer</span>
+            <div id="lantern-sky-items">
+              <!-- Populated by js/lanterns.js -->
+            </div>
+
+            <div id="lantern-popover" class="lantern-popover" hidden role="dialog" aria-label="Deseo del farol seleccionado">
+              <div class="lantern-popover-head">
+                <span id="popover-author" class="lantern-popover-author"></span>
+                <div class="lantern-popover-actions">
+                  <button type="button" id="btn-delete-lantern" class="btn btn--ghost btn--compact" hidden>Retirar</button>
+                  <button type="button" id="btn-close-popover" class="btn btn--ghost btn--compact" aria-label="Cerrar deseo">Cerrar</button>
+                </div>
+              </div>
+              <p id="popover-text" class="lantern-popover-text"></p>
+            </div>
+          </div>
+
+          <!-- Wish Submission Form -->
+          <div class="lacquer-panel">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Encender un Nuevo Farol</h3>
+            <p style="font-size: var(--text-sm); color: var(--ivory-muted); margin-bottom: 1.35rem;">
+              Como en el Festival de los Faroles del 20 de febrero, deja que tu deseo suba con calma hacia el cielo de 2027.
+            </p>
+
+            <form id="wish-form" class="wish-form" novalidate>
+              <div class="form-group">
+                <label for="wish-author" class="form-label">Tu nombre o iniciales</label>
+                <input
+                  type="text"
+                  id="wish-author"
+                  class="field-input"
+                  maxlength="28"
+                  placeholder="Ej. Valeria M."
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="wish-text" class="form-label">Tu deseo para 2027</label>
+                  <span id="wish-counter" class="char-counter">0 / 140</span>
+                </div>
+                <textarea
+                  id="wish-text"
+                  class="field-textarea"
+                  maxlength="140"
+                  placeholder="Que este 2027 traiga salud, valentía para crear y paz en cada paso…"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Color de la llama</span>
+                <div class="theme-picker" role="radiogroup" aria-label="Color del farol">
+                  <label class="theme-option">
+                    <input type="radio" name="lantern-theme" value="gold" checked />
+                    <span class="theme-swatch theme-swatch--gold" aria-hidden="true"></span>
+                    <span>Oro</span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="lantern-theme" value="crimson" />
+                    <span class="theme-swatch theme-swatch--crimson" aria-hidden="true"></span>
+                    <span>Carmesí</span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="lantern-theme" value="jade" />
+                    <span class="theme-swatch theme-swatch--jade" aria-hidden="true"></span>
+                    <span>Jade</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-release-lantern" class="btn btn--primary">
+                Encender y Soltar Farol
+              </button>
+              <p id="wish-feedback" class="wish-feedback" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ceremonial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-blessing">三阳开泰</p>
+      <p class="footer-meaning">Que la luz cálida de la Cabra de Fuego ilumine cada instante de tu 2027.</p>
+      <div class="footer-meta">
+        <span>Año Nuevo Gregoriano: 1 de enero de 2027</span>
+        <span>·</span>
+        <span>Año Nuevo Chino (<span class="hanzi">丁未</span>): 6 de febrero de 2027</span>
+        <span>·</span>
+        <span>Festival de los Faroles: 20 de febrero de 2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Midnight Simulation Overlay -->
+  <div id="midnight-overlay" class="midnight-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="midnight-heading">
+    <div class="midnight-box">
+      <div id="midnight-flash-wrap">
+        <span id="midnight-flash-num" class="midnight-flash">3</span>
+      </div>
+      <div id="midnight-message" hidden>
+        <p class="midnight-hanzi">丁未 · 新年快乐</p>
+        <h2 id="midnight-heading" class="midnight-title">¡Feliz Año Nuevo 2027!</h2>
+        <p class="midnight-copy">
+          Comienza una nueva etapa iluminada por el Fuego Yin y la sabiduría de la Cabra.
+          Que la salud, la creatividad y la armonía te acompañen todo el año.
+        </p>
+        <button type="button" id="btn-close-midnight" class="btn btn--primary">Continuar Celebrando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular ES6 JavaScript -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
