@@ -2,10 +2,10 @@ services:
   web:
     build: .
     restart: unless-stopped
-    # Sin "ports" ni "networks": al añadir el dominio en Dokploy (servicio "web",
-    # puerto 2342), este conecta la red y las etiquetas de Traefik por su cuenta.
-    expose:
-      - "2342"
+    # Puerto del VPS : puerto del contenedor. Si el 28427 estuviera ocupado,
+    # define WEB_PORT en Dokploy > Environment; el del contenedor no cambia.
+    ports:
+      - "${WEB_PORT:-28427}:28427"
     # Topes: aunque haya una avalancha de visitas, no puede afectar al servidor
     cpus: 1.0
     mem_limit: 64m

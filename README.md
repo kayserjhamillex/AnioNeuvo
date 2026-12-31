@@ -59,7 +59,7 @@ AnioNeuvo/
 │   └── audio.js                # Sintetizador ceremonial con Web Audio API
 ├── docker/
 │   └── nginx.conf              # Servidor web: gzip, caché, cabeceras y /healthz
-├── Dockerfile                  # Imagen nginx sin privilegios (puerto 2342)
+├── Dockerfile                  # Imagen nginx sin privilegios (puerto 28427)
 ├── docker-compose.yml          # Servicio `web` para Dokploy
 └── README.md
 ```
@@ -101,10 +101,12 @@ Luego abre `http://localhost:8080` en tu navegador.
 2. En **General**, elige el repositorio y la rama, y deja **Compose Path** en `./docker-compose.yml`.
 3. En **Domains**, añade tu dominio con:
    - **Service Name:** `web`
-   - **Container Port:** `2342`
+   - **Container Port:** `28427`
    - **HTTPS:** activado, con certificado *Let's Encrypt* (el registro DNS `A` del dominio debe apuntar al servidor).
 4. Pulsa **Deploy**. Si cambias el dominio más adelante, vuelve a desplegar para que se aplique.
 
-No hacen falta variables de entorno ni volúmenes: los deseos se guardan en el `localStorage` de cada visitante.
+El sitio también queda accesible en `http://IP-DEL-VPS:28427`. Si ese puerto está ocupado en el servidor, define `WEB_PORT=otro_puerto` en **Environment** y vuelve a desplegar; el **Container Port** del dominio sigue siendo `28427`.
+
+No hacen falta volúmenes: los deseos se guardan en el `localStorage` de cada visitante.
 
 **Consumo:** el contenedor está limitado a **1 CPU** y **64 MB de RAM** en `docker-compose.yml`. Si cambias el PNG original, regenera el WebP: `cwebp -q 80 -m 6 -sharp_yuv assets/fire-goat-emblem.png -o assets/fire-goat-emblem.webp`.
