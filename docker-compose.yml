@@ -3,9 +3,21 @@ services:
     build: .
     restart: unless-stopped
     # Sin "ports" ni "networks": al añadir el dominio en Dokploy (servicio "web",
-    # puerto 8080), este conecta la red y las etiquetas de Traefik por su cuenta.
+    # puerto 2342), este conecta la red y las etiquetas de Traefik por su cuenta.
     expose:
-      - "8080"
+      - "2342"
+    # Topes: aunque haya una avalancha de visitas, no puede afectar al servidor
+    cpus: 1.0
+    mem_limit: 64m
+    memswap_limit: 64m
+    pids_limit: 50
+    ulimits:
+      nofile: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     security_opt:
       - no-new-privileges:true
     cap_drop:

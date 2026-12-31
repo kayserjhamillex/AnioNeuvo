@@ -1,12 +1,22 @@
+# Etapa 1: comprime los textos una sola vez, para no gastar CPU en cada visita
+FROM nginxinc/nginx-unprivileged:stable-alpine AS build
+USER root
+WORKDIR /site
+COPY index.html ./
+COPY assets/ assets/
+COPY css/ css/
+COPY js/ js/
+RUN find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec gzip -9 -k {} +
+
+# Etapa 2: solo nginx y los archivos listos
 FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY docker/nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /site /usr/share/nginx/html
 
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html /usr/share/nginx/html/
-COPY assets/ /usr/share/nginx/html/assets/
-COPY css/ /usr/share/nginx/html/css/
-COPY js/ /usr/share/nginx/html/js/
-
-EXPOSE 8080
+EXPOSE 2342
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+  CMD wget -q -O /dev/null http://127.0.0.1:2342/healthz || exit 1
+
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
+CMD []

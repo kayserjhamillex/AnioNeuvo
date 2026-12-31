@@ -42,7 +42,8 @@ Según el calendario lunisolar chino, el **2027** será el **Año de la Cabra de
 AnioNeuvo/
 ├── index.html                  # Estructura semántica, SEO, fuentes y secciones
 ├── assets/
-│   └── fire-goat-emblem.png    # Ilustración original de la Cabra de Fuego 2027
+│   ├── fire-goat-emblem.png    # Ilustración original (no se incluye en la imagen Docker)
+│   └── fire-goat-emblem.webp   # Versión ligera que usa la web
 ├── css/
 │   ├── tokens.css              # Variables de diseño (paleta HSL, tipografía, textura)
 │   ├── base.css                # Reset, textura washi, animaciones reveal y accesibilidad
@@ -58,7 +59,7 @@ AnioNeuvo/
 │   └── audio.js                # Sintetizador ceremonial con Web Audio API
 ├── docker/
 │   └── nginx.conf              # Servidor web: gzip, caché, cabeceras y /healthz
-├── Dockerfile                  # Imagen nginx sin privilegios (puerto 8080)
+├── Dockerfile                  # Imagen nginx sin privilegios (puerto 2342)
 ├── docker-compose.yml          # Servicio `web` para Dokploy
 └── README.md
 ```
@@ -100,8 +101,10 @@ Luego abre `http://localhost:8080` en tu navegador.
 2. En **General**, elige el repositorio y la rama, y deja **Compose Path** en `./docker-compose.yml`.
 3. En **Domains**, añade tu dominio con:
    - **Service Name:** `web`
-   - **Container Port:** `8080`
+   - **Container Port:** `2342`
    - **HTTPS:** activado, con certificado *Let's Encrypt* (el registro DNS `A` del dominio debe apuntar al servidor).
 4. Pulsa **Deploy**. Si cambias el dominio más adelante, vuelve a desplegar para que se aplique.
 
 No hacen falta variables de entorno ni volúmenes: los deseos se guardan en el `localStorage` de cada visitante.
+
+**Consumo:** el contenedor está limitado a **1 CPU** y **64 MB de RAM** en `docker-compose.yml`. Si cambias el PNG original, regenera el WebP: `cwebp -q 80 -m 6 -sharp_yuv assets/fire-goat-emblem.png -o assets/fire-goat-emblem.webp`.
