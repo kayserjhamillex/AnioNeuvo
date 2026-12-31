@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    # Sin "ports" ni "networks": al añadir el dominio en Dokploy (servicio "web",
+    # puerto 8080), este conecta la red y las etiquetas de Traefik por su cuenta.
+    expose:
+      - "8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

@@ -56,6 +56,10 @@ AnioNeuvo/
 │   ├── hongbao.js              # Sobres rojos 3D y proverbios chinos (chéngyǔ)
 │   ├── lanterns.js             # Faroles de deseos con persistencia en localStorage
 │   └── audio.js                # Sintetizador ceremonial con Web Audio API
+├── docker/
+│   └── nginx.conf              # Servidor web: gzip, caché, cabeceras y /healthz
+├── Dockerfile                  # Imagen nginx sin privilegios (puerto 8080)
+├── docker-compose.yml          # Servicio `web` para Dokploy
 └── README.md
 ```
 
@@ -87,3 +91,17 @@ npx serve .
 ```
 
 Luego abre `http://localhost:8080` en tu navegador.
+
+---
+
+## Desplegar en Dokploy (servicio Compose)
+
+1. En tu proyecto de Dokploy: **Create Service → Compose**, con tipo **Docker Compose** (no *Stack*, que no construye imágenes).
+2. En **General**, elige el repositorio y la rama, y deja **Compose Path** en `./docker-compose.yml`.
+3. En **Domains**, añade tu dominio con:
+   - **Service Name:** `web`
+   - **Container Port:** `8080`
+   - **HTTPS:** activado, con certificado *Let's Encrypt* (el registro DNS `A` del dominio debe apuntar al servidor).
+4. Pulsa **Deploy**. Si cambias el dominio más adelante, vuelve a desplegar para que se aplique.
+
+No hacen falta variables de entorno ni volúmenes: los deseos se guardan en el `localStorage` de cada visitante.
